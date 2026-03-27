@@ -1,0 +1,27 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+error_log
+logs/
+*.log
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.orig
+
+# Composer (if used in future)
+vendor/
+composer.phar
+
+# Antigravity artifacts/logs to ignore (but tracking workflows/skills is okay)
+.agent/brain/
+.gemini/
