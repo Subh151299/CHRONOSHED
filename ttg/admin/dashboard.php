@@ -3,19 +3,12 @@ session_start();
 error_reporting(0);
 include('includes/dbconnection.php');
 include('includes/auth_check.php');
-
-
-
-
-  ?>
+?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-   
-    <title>Time Table Generator Admin : Dashboard</title>
+    <title>CHRONOSHED Admin : Dashboard</title>
     <link href="../assets/css/lib/chartist/chartist.min.css" rel="stylesheet">
-    <!-- Styles -->
     <link href="../assets/css/lib/owl.carousel.min.css" rel="stylesheet" />
     <link href="../assets/css/lib/font-awesome.min.css" rel="stylesheet">
     <link href="../assets/css/lib/themify-icons.css" rel="stylesheet">
@@ -37,7 +30,7 @@ include('includes/auth_check.php');
                                 <h1>Dashboard</h1>
                             </div>
                         </div>
-                    </div><!-- /# column -->
+                    </div>
                     <div class="col-lg-4 p-l-0 title-margin-left">
                         <div class="page-header">
                             <div class="page-title">
@@ -47,32 +40,33 @@ include('includes/auth_check.php');
                                 </ol>
                             </div>
                         </div>
-                    </div><!-- /# column -->
-                </div><!-- /# row -->
+                    </div>
+                </div>
                 <div id="main-content">
                     <div class="row">
+                        <!-- Total Degrees -->
                         <div class="col-md-6">
                             <div class="card">
                                 <div class="media">
                                     <div class="media-left meida media-middle">
-                                        <span><i class="ti-file f-s-22 color-primary border-primary round-widget"></i></span>
+                                        <span><i class="ti-bookmark-alt f-s-22 color-primary border-primary round-widget"></i></span>
                                     </div>
                                     <div class="media-body media-text-right">
-                                        <?php 
-                        
-$sql1 ="SELECT * from  classes";
-$query1 = $dbh -> prepare($sql1);
+<?php 
+$sql1 = "SELECT COUNT(*) FROM degrees";
+$query1 = $dbh->prepare($sql1);
 $query1->execute();
-$results1=$query1->fetchAll(PDO::FETCH_OBJ);
-$totcourse=$query1->rowCount();
+$totdegrees = $query1->fetchColumn();
 ?>
-                                        <h4 style="color: blue">Total Classes</h4>
-                                        <h4 style="color: blue"><?php echo htmlentities($totcourse);?></h4>
-                                        <a href="class.php"><h5>View Detail</h5></a>
+                                        <h4 style="color: blue">Total Degrees</h4>
+                                        <h4 style="color: blue"><?php echo htmlentities($totdegrees);?></h4>
+                                        <a href="degree.php"><h5>View Detail</h5></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Total Subjects -->
                         <div class="col-md-6">
                             <div class="card">
                                 <div class="media">
@@ -80,21 +74,21 @@ $totcourse=$query1->rowCount();
                                         <span><i class="ti-file f-s-22 color-warning border-warning round-widget"></i></span>
                                     </div>
                                     <div class="media-body media-text-right">
-                                        <?php 
-                        
-$sql2 ="SELECT * from  subjects";
-$query2 = $dbh -> prepare($sql2);
+<?php 
+$sql2 = "SELECT COUNT(*) FROM subjects";
+$query2 = $dbh->prepare($sql2);
 $query2->execute();
-$results2=$query2->fetchAll(PDO::FETCH_OBJ);
-$totsub=$query2->rowCount();
+$totsub = $query2->fetchColumn();
 ?>
-                                        <h4 style="color: blue">Total Subject</h4>
-                                         <h4 style="color: blue"><?php echo htmlentities($totsub);?></h4>
-                                         <a href="subject.php"><h5>View Detail</h5></a>
+                                        <h4 style="color: blue">Total Subjects</h4>
+                                        <h4 style="color: blue"><?php echo htmlentities($totsub);?></h4>
+                                        <a href="subject.php"><h5>View Detail</h5></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Total Teachers -->
                         <div class="col-md-6">
                             <div class="card">
                                 <div class="media">
@@ -102,76 +96,73 @@ $totsub=$query2->rowCount();
                                         <span><i class="ti-user f-s-22 color-success border-success round-widget"></i></span>
                                     </div>
                                     <div class="media-body media-text-right">
-                                        <?php 
-                        
-$sql3 ="SELECT * from  teachers";
-$query3 = $dbh -> prepare($sql3);
+<?php 
+$sql3 = "SELECT COUNT(*) FROM teachers";
+$query3 = $dbh->prepare($sql3);
 $query3->execute();
-$results3=$query3->fetchAll(PDO::FETCH_OBJ);
-$totteacher=$query3->rowCount();
+$totteacher = $query3->fetchColumn();
 ?>
-                                       <h4 style="color: blue">Total Teacher</h4>
-                                         <h4 style="color: blue"><?php echo htmlentities($totteacher);?></h4>
-                                         <a href="manage-teacher.php"><h5>View Detail</h5></a>
+                                        <h4 style="color: blue">Total Teachers</h4>
+                                        <h4 style="color: blue"><?php echo htmlentities($totteacher);?></h4>
+                                        <a href="manage-teacher.php"><h5>View Detail</h5></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-         <div class="col-md-6">
+                        <!-- Total Class Rooms -->
+                        <div class="col-md-6">
                             <div class="card">
                                 <div class="media">
                                     <div class="media-left meida media-middle">
                                         <span><i class="ti-file f-s-22 color-danger border-danger round-widget"></i></span>
                                     </div>
                                     <div class="media-body media-text-right">
-                                        <?php 
-                        
-$sql2 ="SELECT * from  classrooms";
-$query2 = $dbh -> prepare($sql2);
-$query2->execute();
-$results2=$query2->fetchAll(PDO::FETCH_OBJ);
-$totclassrooms=$query2->rowCount();
+<?php 
+$sql4 = "SELECT COUNT(*) FROM classrooms";
+$query4 = $dbh->prepare($sql4);
+$query4->execute();
+$totclassrooms = $query4->fetchColumn();
 ?>
                                         <h4 style="color: blue">Total Class Rooms</h4>
-                                         <h4 style="color: blue"><?php echo htmlentities($totclassrooms);?></h4>
-                                         <a href="class-rooms.php"><h5>View Detail</h5></a>
+                                        <h4 style="color: blue"><?php echo htmlentities($totclassrooms);?></h4>
+                                        <a href="class-rooms.php"><h5>View Detail</h5></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-         <div class="col-md-6">
+                        <!-- Total Time Slots -->
+                        <div class="col-md-6">
                             <div class="card">
                                 <div class="media">
                                     <div class="media-left meida media-middle">
-                                        <span><i class="ti-file f-s-22 color-info border-info round-widget"></i></span>
+                                        <span><i class="ti-time f-s-22 color-info border-info round-widget"></i></span>
                                     </div>
                                     <div class="media-body media-text-right">
-                                        <?php 
-                        
-$sql2 ="SELECT * from  timeslots";
-$query2 = $dbh -> prepare($sql2);
-$query2->execute();
-$results2=$query2->fetchAll(PDO::FETCH_OBJ);
-$tottimeslots=$query2->rowCount();
+<?php 
+$sql5 = "SELECT COUNT(*) FROM timeslots";
+$query5 = $dbh->prepare($sql5);
+$query5->execute();
+$tottimeslots = $query5->fetchColumn();
 ?>
                                         <h4 style="color: blue">Total Time Slots</h4>
-                                         <h4 style="color: blue"><?php echo htmlentities($tottimeslots);?></h4>
-                                         <a href="time-slots.php"><h5>View Detail</h5></a>
+                                        <h4 style="color: blue"><?php echo htmlentities($tottimeslots);?></h4>
+                                        <a href="time-slots.php"><h5>View Detail</h5></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-         <div class="col-md-6">
+                        <!-- Pending Leaves -->
+                        <div class="col-md-6">
                             <div class="card">
                                 <div class="media">
                                     <div class="media-left meida media-middle">
                                         <span><i class="ti-agenda f-s-22 color-warning border-warning round-widget"></i></span>
                                     </div>
                                     <div class="media-body media-text-right">
-                                        <?php 
+<?php 
 $sqlLeaves = "SELECT COUNT(*) FROM leaves WHERE status='pending'";
 $queryLeaves = $dbh->prepare($sqlLeaves);
 $queryLeaves->execute();
@@ -185,14 +176,15 @@ $pendingLeaves = $queryLeaves->fetchColumn();
                             </div>
                         </div>
 
-         <div class="col-md-6">
+                        <!-- Upcoming Substitutions -->
+                        <div class="col-md-6">
                             <div class="card">
                                 <div class="media">
                                     <div class="media-left meida media-middle">
                                         <span><i class="ti-exchange-vertical f-s-22 color-success border-success round-widget"></i></span>
                                     </div>
                                     <div class="media-body media-text-right">
-                                        <?php 
+<?php 
 $sqlSubs = "SELECT COUNT(*) FROM substitutions WHERE sub_date >= CURDATE()";
 $querySubs = $dbh->prepare($sqlSubs);
 $querySubs->execute();
@@ -207,49 +199,33 @@ $upcomingSubs = $querySubs->fetchColumn();
                         </div>
 
                     </div>
-                  
-                  
                    <?php include_once('includes/footer.php');?>
                 </div>
             </div>
         </div>
     </div>
 
-
-    <!-- jquery vendor -->
     <script src="../assets/js/lib/jquery.min.js"></script>
-    <!-- nano scroller -->
     <script src="../assets/js/lib/jquery.nanoscroller.min.js"></script>
-    <!-- sidebar -->
     <script src="../assets/js/lib/menubar/sidebar.js"></script>
-    <!-- bootstrap -->
     <script src="../assets/js/lib/bootstrap.min.js"></script>
-    <!-- Circle Progress Bar -->
     <script src="../assets/js/lib/circle-progress/circle-progress.min.js"></script>
     <script src="../assets/js/lib/circle-progress/circle-progress-init.js"></script>
     <script src="../assets/js/lib/chartist/chartist.min.js"></script>
     <script src="../assets/js/lib/chartist/chartist-init.js"></script>
     <script src="../assets/js/lib/sparklinechart/jquery.sparkline.min.js"></script>
     <script src="../assets/js/lib/sparklinechart/sparkline.init.js"></script>
-    <!-- Bar Chat Js -->
-    <script src="../assets/js/lib/peitychart/jquery.peity.min.js"></script><!-- scripit init-->
-    <script src="../assets/js/lib/peitychart/peitychart.init.js"></script><!-- scripit init-->
-
-
+    <script src="../assets/js/lib/peitychart/jquery.peity.min.js"></script>
+    <script src="../assets/js/lib/peitychart/peitychart.init.js"></script>
     <script src="../assets/js/lib/datamap/d3.min.js"></script>
     <script src="../assets/js/lib/datamap/topojson.js"></script>
     <script src="../assets/js/lib/datamap/datamaps.world.min.js"></script>
     <script src="../assets/js/lib/datamap/datamap-init.js"></script>
-    <!-- scripit init-->
     <script src="../assets/js/lib/owl-carousel/owl.carousel.min.js"></script>
     <script src="../assets/js/lib/owl-carousel/owl.carousel-init.js"></script>
-
     <script src="../assets/js/lib/morris-chart/raphael-min.js"></script>
     <script src="../assets/js/lib/morris-chart/morris.js"></script>
     <script src="../assets/js/lib/morris-chart/morris-init.js"></script>
-
     <script src="../assets/js/scripts.js"></script>
-
 </body>
-
 </html>
